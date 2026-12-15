@@ -1,0 +1,13 @@
+This project installs and configures, but does not copy into this repository,
+the community PicoBrew server:
+
+  chiefwigms/picobrew_pico  https://github.com/chiefwigms/picobrew_pico
+  MIT License, Copyright (c) 2020 Pete
+  (builds on hotzenklotz/picobrew-server, Brian Moineau's PicoFerm API,
+   and tmack8001's Z series support - see the upstream README)
+
+The server source is fetched from upstream at a pinned commit at install time.
+The picobrew.com DNS override and the default AP name/password come from
+upstream's Raspberry Pi image recipe (scripts/pi/00-run-chroot.sh in that
+repo); this project re-implements the hotspot with NetworkManager so it works
+on current Raspberry Pi OS.

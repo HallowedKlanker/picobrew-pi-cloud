@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: shellcheck
+        run: shellcheck -x -S warning install.sh update.sh uninstall.sh scripts/*.sh tests/*.sh
+      - name: smoke test (installs pinned upstream server, emulates a Pico)
+        run: tests/smoke_test.sh

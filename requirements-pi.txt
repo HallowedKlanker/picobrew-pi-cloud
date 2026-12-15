@@ -1,0 +1,19 @@
+# Runtime dependencies for chiefwigms/picobrew_pico @ the pinned commit, adjusted for current Raspberry Pi OS.
+# Differences from upstream's requirements.txt:
+#  - eventlet 0.36.1 -> 0.41.4: 0.36.1 crashes on Python 3.13 (Raspberry Pi OS Trixie) with
+#    "module 'eventlet.green.thread' has no attribute 'start_joinable_thread'". 0.41.4 works on 3.13.
+#  - bleak dropped: only used for optional Tilt hydrometer Bluetooth monitoring (disabled in config.yaml).
+aenum==3.1.15
+dnspython==2.3.0
+eventlet==0.41.4
+Flask_Cors==4.0.0
+Flask_SocketIO==5.3.6
+Flask==2.2.5
+MarkupSafe==2.1.5
+mock==5.1.0
+packaging==21.3
+python-dateutil==2.9.0.post0
+requests==2.31.0
+ruamel.yaml==0.18.6
+webargs==8.3.0
+Werkzeug==2.2.3

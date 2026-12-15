@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up PicoBrew server recipes, sessions and config
+
+[Service]
+Type=oneshot
+User=@SERVICE_USER@
+ExecStart=@REPO_INSTALL_DIR@/scripts/backup.sh

@@ -1,0 +1,13 @@
+[Unit]
+Description=PicoBrew offline recipe website
+After=network.target
+
+[Service]
+Type=simple
+User=@SERVICE_USER@
+WorkingDirectory=@OFFLINE_DIR@/site
+ExecStart=/usr/bin/python3 -m http.server @OFFLINE_SITE_PORT@
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
